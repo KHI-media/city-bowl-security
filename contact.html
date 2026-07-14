@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact – City Bowl Armed Response</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="fav-icon.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        .contact-hero { min-height: 500px; padding: 180px 0 80px; background: var(--primary-black); position: relative; display: flex; align-items: center; text-align: center; overflow: hidden; color: var(--white); }
+        .contact-hero .contact-hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1558002038-1055907df827?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat; opacity: 0.3; }
+        .contact-hero .contact-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.60) 100%); z-index: 1; }
+        .contact-hero .container { position: relative; z-index: 2; }
+        .contact-hero h1 { font-size: 4.5rem; line-height: 1.05; margin-bottom: 1.5rem; }
+        .contact-hero p { font-size: 1.35rem; color: rgba(255,255,255,0.85); max-width: 650px; margin: 0 auto 2rem; line-height: 1.7; }
+        .contact-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+        .contact-main { padding: 5rem 0; background: var(--white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .contact-form-wrapper { background: var(--white); border-radius: var(--border-radius); padding: 2.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .contact-form-wrapper .contact-form-title { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .contact-form-wrapper .contact-form-sub { font-size: 1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .form-group label { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
+        .form-group input, .form-group select, .form-group textarea { font-family: var(--font-family); font-size: 1rem; padding: 0.8rem 1.1rem; border: 2px solid var(--border-color); border-radius: 10px; background: var(--bg-light); transition: var(--transition-smooth); width: 100%; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-red); background: var(--white); box-shadow: 0 0 0 4px rgba(200,16,46,0.08); }
+        .form-group input.error, .form-group select.error, .form-group textarea.error { border-color: var(--accent-red); background: rgba(200,16,46,0.04); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-error { font-size: 0.85rem; color: var(--accent-red); display: none; }
+        .form-error.visible { display: block; }
+        .form-check { flex-direction: row; align-items: flex-start; gap: 0.75rem; }
+        .form-check input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; accent-color: var(--accent-red); }
+        .form-check label { font-size: 0.9rem; color: var(--text-secondary); font-weight: 400; }
+        .form-success { display: none; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: rgba(46,204,113,0.10); border: 1px solid rgba(46,204,113,0.30); border-radius: 10px; color: #1a8a4a; margin-top: 1rem; }
+        .form-success.visible { display: flex; }
+        .form-success i { font-size: 1.5rem; color: #2ecc71; }
+        .contact-info-wrapper { position: sticky; top: 140px; }
+        .contact-info-card { background: var(--primary-black); border-radius: var(--border-radius); padding: 2.5rem; color: var(--white); box-shadow: var(--shadow-md); }
+        .contact-info-card .contact-info-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-red); background: rgba(200,16,46,0.15); padding: 0.3rem 1rem; border-radius: var(--border-radius-pill); margin-bottom: 1rem; }
+        .contact-info-card .contact-info-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .contact-info-card .contact-info-sub { font-size: 1rem; color: rgba(255,255,255,0.55); margin-bottom: 2rem; }
+        .contact-info-items { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem; }
+        .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; }
+        .contact-info-item .contact-info-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(200,16,46,0.12); color: var(--accent-red); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .contact-info-item .contact-info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); font-weight: 500; }
+        .contact-info-item .contact-info-value { font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+        .contact-info-item .contact-info-value a { color: rgba(255,255,255,0.85); transition: var(--transition-smooth); }
+        .contact-info-item .contact-info-value a:hover { color: var(--accent-red); }
+        .contact-social { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; margin-bottom: 1.5rem; }
+        .contact-social .contact-social-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 0.75rem; }
+        .contact-social-links { display: flex; gap: 0.75rem; }
+        .contact-social-links a { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; transition: var(--transition-smooth); font-size: 1rem; }
+        .contact-social-links a:hover { background: var(--accent-red); color: var(--white); transform: translateY(-3px); }
+        .contact-emergency { display: flex; gap: 1rem; padding: 1.25rem; background: rgba(200,16,46,0.12); border-radius: 12px; border: 1px solid rgba(200,16,46,0.20); align-items: center; }
+        .contact-emergency i { font-size: 1.5rem; color: var(--accent-red); flex-shrink: 0; }
+        .contact-emergency strong { display: block; font-size: 0.95rem; color: var(--white); }
+        .contact-emergency span { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+        .contact-emergency-number { display: inline-block; font-size: 1.2rem; font-weight: 700; color: var(--accent-red); margin-top: 0.2rem; transition: var(--transition-smooth); }
+        .contact-emergency-number:hover { color: var(--hover-red); }
+        .contact-map { padding: 5rem 0; background: var(--bg-light); }
+        .map-wrapper { border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); border: 4px solid var(--white); }
+        .map-wrapper iframe { display: block; height: 450px; width: 100%; }
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .contact-info-wrapper { position: static; }
+            .contact-hero h1 { font-size: 3.6rem; }
+        }
+        @media (max-width: 768px) {
+            .contact-hero { padding: 140px 0 60px; }
+            .contact-hero h1 { font-size: 2.6rem; }
+            .contact-hero p { font-size: 1.1rem; }
+            .contact-form-wrapper { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-info-card { padding: 1.5rem; }
+            .map-wrapper iframe { height: 300px; }
+        }
+        @media (max-width: 480px) {
+            .contact-hero h1 { font-size: 2rem; }
+            .contact-form-wrapper { padding: 1.25rem; }
+            .contact-info-card { padding: 1.25rem; }
+            .contact-emergency { flex-direction: column; text-align: center; }
+            .map-wrapper iframe { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <div class="header-logo"><a href="index.html"><img src="cblogo.png" alt="City Bowl Armed Response" class="logo-image" /></a></div>
+            <nav class="header-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                    <li><a href="insights.html" class="nav-link">Insights</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:0860151515" class="header-phone"><i class="fas fa-phone-alt"></i><span>0860 151 515</span></a>
+                <a href="contact.html" class="btn btn-primary btn-small">Get Quote</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu-panel">
+                <div class="mobile-logo"><img src="cblogo.png" alt="City Bowl Armed Response" class="mobile-logo-image" /></div>
+                <nav class="mobile-nav" aria-label="Mobile navigation">
+                    <ul class="mobile-nav-list">
+                        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+                        <li><a href="faq.html" class="mobile-nav-link">FAQ</a></li>
+                        <li><a href="insights.html" class="mobile-nav-link">Insights</a></li>
+                        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-actions">
+                    <a href="tel:0860151515" class="btn btn-emergency btn-block"><i class="fas fa-phone-alt"></i> Call 0860 151 515</a>
+                    <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
+                </div>
+                <div class="mobile-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="contact-hero" id="contactHero">
+        <div class="contact-hero-bg"></div>
+        <div class="contact-hero-overlay"></div>
+        <div class="container fade-up">
+            <span class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--white);">Get In Touch</span>
+            <h1>Let's Talk <span class="text-accent">Security.</span></h1>
+            <p>Have a question, need a quote, or want to discuss your security needs? Our team is ready to help — reach out to us today.</p>
+            <div class="hero-actions">
+                <a href="#contactForm" class="btn btn-primary btn-large">Get in Touch <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:0860151515" class="btn btn-outline-light btn-large"><i class="fas fa-phone-alt"></i> Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-main fade-up" id="contactMain">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-form-wrapper">
+                    <div class="contact-form-header">
+                        <span class="section-tag">Send a Message</span>
+                        <h2 class="contact-form-title">We'd Love to <span class="text-accent">Hear From You.</span></h2>
+                        <p class="contact-form-sub">Fill in the form below and we'll get back to you within 24 hours.</p>
+                    </div>
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" placeholder="John Doe" required />
+                                <div class="form-error" id="nameError">Please enter your full name.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" placeholder="john@example.com" required />
+                                <div class="form-error" id="emailError">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+27 82 123 4567" />
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject <span class="required">*</span></label>
+                            <select id="subject" required>
+                                <option value="">Select a subject...</option>
+                                <option value="quote">Request a Quote</option>
+                                <option value="service">Service Enquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="community">Community Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="form-error" id="subjectError">Please select a subject.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message <span class="required">*</span></label>
+                            <textarea id="message" rows="5" placeholder="Tell us about your security needs..." required></textarea>
+                            <div class="form-error" id="messageError">Please enter your message.</div>
+                        </div>
+                        <div class="form-group form-check">
+                            <input type="checkbox" id="consent" required />
+                            <label for="consent">I consent to City Bowl Armed Response storing and processing my personal data for the purpose of responding to my enquiry. <span class="required">*</span></label>
+                            <div class="form-error" id="consentError">You must consent to data processing.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large btn-block">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i><p>Thank you! Your message has been sent successfully. We'll respond within 24 hours.</p></div>
+                    </form>
+                </div>
+                <div class="contact-info-wrapper">
+                    <div class="contact-info-card">
+                        <span class="contact-info-badge">Contact Details</span>
+                        <h3 class="contact-info-title">Reach Us <span class="text-accent">Directly.</span></h3>
+                        <p class="contact-info-sub">Here's how you can get in touch with our team.</p>
+                        <div class="contact-info-items">
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+                                <div><span class="contact-info-label">Phone</span><a href="tel:0860151515" class="contact-info-value">0860 151 515</a><a href="tel:+27214621850" class="contact-info-value">021 462 1850</a></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                                <div><span class="contact-info-label">Email</span><a href="mailto:cyril@citybowlsecurity.co.za" class="contact-info-value">cyril@citybowlsecurity.co.za</a></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div><span class="contact-info-label">Address</span><span class="contact-info-value">162 Upper Buitenkant Street<br />Gardens, Cape Town<br />South Africa</span></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                                <div><span class="contact-info-label">Business Hours</span><span class="contact-info-value">Mon – Fri: 8:00 AM – 4:30 PM<br />Emergency: 24/7</span></div>
+                            </div>
+                        </div>
+                        <div class="contact-social">
+                            <span class="contact-social-label">Follow Us</span>
+                            <div class="contact-social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="contact-emergency">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div><strong>Emergency?</strong><span>Call our 24/7 control centre immediately.</span><a href="tel:0860151515" class="contact-emergency-number">0860 151 515</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-map fade-up" id="contactMap">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Find Us</span>
+                <h2 class="section-headline">Visit Our <span class="text-accent">Office.</span></h2>
+                <p class="section-subhead">We're located in the heart of Cape Town's City Bowl. Drop by or give us a call.</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5767.062375220212!2d18.418829499999994!3d-33.9349013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc6779f1d55bad%3A0x3ef39cf973f17f54!2sCity%20Bowl%20Armed%20Response!5e1!3m2!1sen!2sza!4v1784042364782!5m2!1sen!2sza" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="City Bowl Armed Response location"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="quote">
+        <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80');"></div>
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-headline">Ready to Secure <span class="text-accent">Your World?</span></h2>
+                <p class="cta-paragraph">Get a custom security solution tailored to your property, business, or community. Contact our team today for a free, no-obligation quote.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-large">Request a Quote <i class="fas fa-arrow-right"></i></a>
+                    <a href="tel:0860151515" class="btn btn-outline-light btn-large"><i class="fas fa-phone-alt"></i> Call 0860 151 515</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo"><img src="cblogo.png" alt="City Bowl Armed Response" class="footer-logo-image" /></div>
+                    <p class="footer-about">Premium armed response and security solutions for Cape Town's City Bowl, Gardens, Woodstock and surrounding communities since 1996.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="insights.html">Insights</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559824/armed-response">Armed Response</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559825/fire-and-medical-response">Fire &amp; Medical</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559826/24-hour-emergency-call-centre">24/7 Call Centre</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559827/technical-support">Technical Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i class="fas fa-user"></i><span>Cyril Jilander</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i><span>162 Upper Buitenkant Street<br />Gardens<br />South Africa</span></li>
+                        <li><i class="fas fa-phone"></i><span><a href="tel:0860151515">0860 151 515</a><br /><a href="tel:+27214621850">021 462 1850</a></span></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:cyril@citybowlsecurity.co.za">cyril@citybowlsecurity.co.za</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 City Bowl Armed Response. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+    <script>
+        // Contact form validation
+        (function() {
+            const form = document.getElementById('contactForm');
+            const successMsg = document.getElementById('formSuccess');
+            if (form) {
+                const nameInput = document.getElementById('fullName');
+                const emailInput = document.getElementById('email');
+                const subjectSelect = document.getElementById('subject');
+                const messageInput = document.getElementById('message');
+                const consentCheck = document.getElementById('consent');
+                const nameError = document.getElementById('nameError');
+                const emailError = document.getElementById('emailError');
+                const subjectError = document.getElementById('subjectError');
+                const messageError = document.getElementById('messageError');
+                const consentError = document.getElementById('consentError');
+
+                function validateField(input, errorEl, condition) {
+                    if (!condition) { input.classList.add('error'); errorEl.classList.add('visible'); return false; }
+                    else { input.classList.remove('error'); errorEl.classList.remove('visible'); return true; }
+                }
+
+                [nameInput, emailInput, subjectSelect, messageInput, consentCheck].forEach(function(el) {
+                    if (el) el.addEventListener('blur', function() {
+                        if (this === nameInput) validateField(this, nameError, this.value.trim().length >= 2);
+                        else if (this === emailInput) validateField(this, emailError, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value.trim()));
+                        else if (this === subjectSelect) validateField(this, subjectError, this.value !== '');
+                        else if (this === messageInput) validateField(this, messageError, this.value.trim().length >= 10);
+                        else if (this === consentCheck) validateField(this, consentError, this.checked);
+                    });
+                });
+
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const isNameValid = validateField(nameInput, nameError, nameInput.value.trim().length >= 2);
+                    const isEmailValid = validateField(emailInput, emailError, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+                    const isSubjectValid = validateField(subjectSelect, subjectError, subjectSelect.value !== '');
+                    const isMessageValid = validateField(messageInput, messageError, messageInput.value.trim().length >= 10);
+                    const isConsentValid = validateField(consentCheck, consentError, consentCheck.checked);
+                    if (isNameValid && isEmailValid && isSubjectValid && isMessageValid && isConsentValid) {
+                        const btn = form.querySelector('button[type="submit"]');
+                        btn.disabled = true;
+                        btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                        setTimeout(function() {
+                            successMsg.classList.add('visible');
+                            form.reset();
+                            btn.disabled = false;
+                            btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+                            document.querySelectorAll('.form-error').forEach(function(el) { el.classList.remove('visible'); });
+                            document.querySelectorAll('.error').forEach(function(el) { el.classList.remove('error'); });
+                            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            setTimeout(function() { successMsg.classList.remove('visible'); }, 8000);
+                        }, 1500);
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+    <a href="https://api.whatsapp.com/send?phone=27860151515&text=Hello%20City%20Bowl%20Armed%20Response%2C%20I%20would%20like%20to%20talk%20about%20security%20for%20my%20property." class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="label">Let's talk</span>
+    </a>
+</body>
+</html>

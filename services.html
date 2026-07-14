@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services – City Bowl Armed Response</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="fav-icon.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        .services-hero { min-height: 600px; padding: 180px 0 80px; background: var(--primary-black); position: relative; display: flex; align-items: center; text-align: center; overflow: hidden; color: var(--white); }
+        .services-hero .services-hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat; opacity: 0.3; }
+        .services-hero .services-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.60) 100%); z-index: 1; }
+        .services-hero .container { position: relative; z-index: 2; }
+        .services-hero h1 { font-size: 4.5rem; line-height: 1.05; margin-bottom: 1.5rem; }
+        .services-hero p { font-size: 1.35rem; color: rgba(255,255,255,0.85); max-width: 650px; margin: 0 auto 2rem; line-height: 1.7; }
+        .services-hero .hero-stats { display: flex; justify-content: center; gap: 4rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.10); }
+        .services-hero .hero-stat-number { font-size: 2.2rem; font-weight: 700; display: block; }
+        .services-hero .hero-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+        .services-grid-custom { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 5rem 0; }
+        .service-card-custom { background: var(--white); border-radius: var(--border-radius); padding: 2.5rem; border: 1px solid var(--border-color); transition: var(--transition-smooth); position: relative; overflow: hidden; }
+        .service-card-custom::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent-red); transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease; }
+        .service-card-custom:hover::before { transform: scaleX(1); }
+        .service-card-custom:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--accent-red); }
+        .service-card-custom .service-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(200,16,46,0.08); color: var(--accent-red); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.25rem; }
+        .service-card-custom h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .service-card-custom p { font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+        .service-card-custom .service-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; margin-bottom: 1.5rem; }
+        .service-card-custom .service-features li { font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; }
+        .service-card-custom .service-features li i { color: var(--accent-red); }
+        .services-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+        @media (max-width: 1024px) {
+            .services-grid-custom { grid-template-columns: 1fr; }
+            .services-hero h1 { font-size: 3.6rem; }
+        }
+        @media (max-width: 768px) {
+            .services-hero { padding: 140px 0 60px; }
+            .services-hero h1 { font-size: 2.6rem; }
+            .services-hero p { font-size: 1.1rem; }
+            .services-hero .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+            .service-card-custom .service-features { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .services-hero h1 { font-size: 2rem; }
+            .service-card-custom { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <div class="header-logo"><a href="index.html"><img src="cblogo.png" alt="City Bowl Armed Response" class="logo-image" /></a></div>
+            <nav class="header-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link active">Services</a></li>
+                    <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                    <li><a href="insights.html" class="nav-link">Insights</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:0860151515" class="header-phone"><i class="fas fa-phone-alt"></i><span>0860 151 515</span></a>
+                <a href="contact.html" class="btn btn-primary btn-small">Get Quote</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu-panel">
+                <div class="mobile-logo"><img src="cblogo.png" alt="City Bowl Armed Response" class="mobile-logo-image" /></div>
+                <nav class="mobile-nav" aria-label="Mobile navigation">
+                    <ul class="mobile-nav-list">
+                        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+                        <li><a href="faq.html" class="mobile-nav-link">FAQ</a></li>
+                        <li><a href="insights.html" class="mobile-nav-link">Insights</a></li>
+                        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-actions">
+                    <a href="tel:0860151515" class="btn btn-emergency btn-block"><i class="fas fa-phone-alt"></i> Call 0860 151 515</a>
+                    <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
+                </div>
+                <div class="mobile-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-hero fade-up" id="servicesHero">
+        <div class="services-hero-bg"></div>
+        <div class="services-hero-overlay"></div>
+        <div class="container">
+            <span class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--white);">SAIDSA Corporate Member</span>
+            <h1>Premium Security <span class="text-accent">Services.</span></h1>
+            <p>From rapid armed response to advanced monitoring and community partnerships, we deliver end-to-end protection tailored to the Cape Town City Bowl.</p>
+            <div class="hero-actions">
+                <a href="#servicesList" class="btn btn-primary btn-large">Explore Services <i class="fas fa-arrow-right"></i></a>
+                <a href="contact.html" class="btn btn-outline-light btn-large">Get a Quote</a>
+            </div>
+            <div class="hero-stats">
+                <div><span class="hero-stat-number">30+</span><span class="hero-stat-label">Years Experience</span></div>
+                <div><span class="hero-stat-number">24/7</span><span class="hero-stat-label">Monitoring</span></div>
+                <div><span class="hero-stat-number">5,000+</span><span class="hero-stat-label">Properties Protected</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container fade-up" id="servicesList" style="padding-top: 2rem;">
+        <div class="section-header">
+            <span class="section-tag">What We Offer</span>
+            <h2 class="section-headline">Every Service You Need, <span class="text-accent">Under One Roof.</span></h2>
+            <p class="section-subhead">Explore our full range of professional security services designed to keep your home, business, and community safe — 24 hours a day, 7 days a week.</p>
+        </div>
+        <div class="services-grid-custom">
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Armed Response</h3>
+                <p>Rapid, professional armed response to alarms and urgent security incidents. Strategically positioned across the City Bowl for the fastest arrival times.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Avg. response under 5 min</li>
+                    <li><i class="fas fa-check-circle"></i> PSIRA-registered officers</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 control centre integration</li>
+                    <li><i class="fas fa-check-circle"></i> GPS-tracked response vehicles</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559824/armed-response" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-ambulance"></i></div>
+                <h3>Fire &amp; Medical Response</h3>
+                <p>Coordinated emergency response for fire and medical incidents. Seamless integration with local emergency services for rapid, effective assistance.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Fire extinguisher-equipped</li>
+                    <li><i class="fas fa-check-circle"></i> First-aid trained officers</li>
+                    <li><i class="fas fa-check-circle"></i> Direct dispatch to emergency services</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 emergency coordination</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559825/fire-and-medical-response" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-headset"></i></div>
+                <h3>24hr Emergency Call Centre</h3>
+                <p>Round-the-clock monitoring and dispatch. State-of-the-art call centre handling emergencies, alarm activations, and client requests with speed and precision.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> 24/7/365 operations</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-channel alert system</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time incident tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Direct client communication</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559826/24-hour-emergency-call-centre" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                <h3>Technical Support</h3>
+                <p>Expert support for maintaining, troubleshooting, and optimising your security systems. From alarm panels to CCTV and access control.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Alarm system maintenance</li>
+                    <li><i class="fas fa-check-circle"></i> CCTV &amp; access control support</li>
+                    <li><i class="fas fa-check-circle"></i> Firmware &amp; software updates</li>
+                    <li><i class="fas fa-check-circle"></i> On-site &amp; remote diagnostics</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559827/technical-support" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-users"></i></div>
+                <h3>Neighbourhood Watch Projects</h3>
+                <p>Partnering with communities to build stronger, safer neighbourhoods. Providing resources, training, and coordination to empower local watch groups.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Community engagement programmes</li>
+                    <li><i class="fas fa-check-circle"></i> Training &amp; awareness workshops</li>
+                    <li><i class="fas fa-check-circle"></i> Communication infrastructure</li>
+                    <li><i class="fas fa-check-circle"></i> SAPS liaison support</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559828/neighbourlhood-watch-projects" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-gem"></i></div>
+                <h3>Value Added Services</h3>
+                <p>A suite of additional services to enhance your security ecosystem. From smart home integration to biometric access and specialised consulting.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Smart home integration</li>
+                    <li><i class="fas fa-check-circle"></i> Biometric access systems</li>
+                    <li><i class="fas fa-check-circle"></i> Security consulting</li>
+                    <li><i class="fas fa-check-circle"></i> Perimeter security solutions</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/559829/value-added-services" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card-custom">
+                <div class="service-icon"><i class="fas fa-bell"></i></div>
+                <h3>Security Notifications / Advisory's</h3>
+                <p>Stay informed with real-time security alerts and advisory bulletins. Critical updates on threats, incidents, and safety recommendations delivered directly to you.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Real-time incident alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Area-specific advisories</li>
+                    <li><i class="fas fa-check-circle"></i> Crime prevention tips</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-channel delivery</li>
+                </ul>
+                <a href="https://www.citybowlsecurity.co.za/p/957034/security-notifications--advisory's" class="btn btn-primary btn-small" target="_blank">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta fade-up" id="quote">
+        <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80');"></div>
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-headline">Ready to Secure <span class="text-accent">Your World?</span></h2>
+                <p class="cta-paragraph">Get a custom security solution tailored to your property, business, or community. Contact our team today for a free, no-obligation quote.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-large">Request a Quote <i class="fas fa-arrow-right"></i></a>
+                    <a href="tel:0860151515" class="btn btn-outline-light btn-large"><i class="fas fa-phone-alt"></i> Call 0860 151 515</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo"><img src="cblogo.png" alt="City Bowl Armed Response" class="footer-logo-image" /></div>
+                    <p class="footer-about">Premium armed response and security solutions for Cape Town's City Bowl, Gardens, Woodstock and surrounding communities since 1996.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="insights.html">Insights</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559824/armed-response">Armed Response</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559825/fire-and-medical-response">Fire &amp; Medical</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559826/24-hour-emergency-call-centre">24/7 Call Centre</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559827/technical-support">Technical Support</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559828/neighbourlhood-watch-projects">Neighbourhood Watch</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/559829/value-added-services">Value Added Services</a></li>
+                        <li><a href="https://www.citybowlsecurity.co.za/p/957034/security-notifications--advisory's">Security Notifications</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i class="fas fa-user"></i><span>Cyril Jilander</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i><span>162 Upper Buitenkant Street<br />Gardens<br />South Africa</span></li>
+                        <li><i class="fas fa-phone"></i><span><a href="tel:0860151515">0860 151 515</a><br /><a href="tel:+27214621850">021 462 1850</a></span></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:cyril@citybowlsecurity.co.za">cyril@citybowlsecurity.co.za</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 City Bowl Armed Response. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+    <a href="https://api.whatsapp.com/send?phone=27860151515&text=Hello%20City%20Bowl%20Armed%20Response%2C%20I%20would%20like%20to%20talk%20about%20security%20for%20my%20property." class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="label">Let's talk</span>
+    </a>
+</body>
+</html>

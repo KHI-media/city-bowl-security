@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ – City Bowl Armed Response</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="fav-icon.png" />
+
+    <!-- Google Fonts: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="faq.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <div class="header-logo">
+                <a href="index.html" aria-label="City Bowl Armed Response home">
+                    <img src="cblogo.png" alt="City Bowl Armed Response" class="logo-image" />
+                </a>
+            </div>
+
+            <nav class="header-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="faq.html" class="nav-link active">FAQ</a></li>
+                    <li><a href="insights.html" class="nav-link">Insights</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:0860151515" class="header-phone" aria-label="Call City Bowl Security">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>0860 151 515</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary btn-small">Get Quote</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu-panel">
+                <div class="mobile-logo">
+                    <img src="cblogo.png" alt="City Bowl Armed Response" class="mobile-logo-image" />
+                </div>
+
+                <nav class="mobile-nav" aria-label="Mobile navigation">
+                    <ul class="mobile-nav-list">
+                        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+                        <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+                        <li><a href="faq.html" class="mobile-nav-link">FAQ</a></li>
+                        <li><a href="insights.html" class="mobile-nav-link">Insights</a></li>
+                        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="mobile-actions">
+                    <a href="tel:0860151515" class="btn btn-emergency btn-block">
+                        <i class="fas fa-phone-alt"></i> Call 0860 151 515
+                    </a>
+                    <a href="contact.html" class="btn btn-primary btn-block">Get a Quote</a>
+                </div>
+
+                <div class="mobile-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    FAQ HERO
+    ============================================================ -->
+    <section class="faq-hero" id="faqHero" aria-label="FAQ Hero">
+        <div class="faq-hero-bg"></div>
+        <div class="faq-hero-overlay"></div>
+        <div class="faq-hero-container fade-up">
+            <div class="faq-hero-content">
+                <span class="faq-hero-tag">Help Centre</span>
+                <h1 class="faq-hero-headline">Your Security Questions, <span class="text-accent">Answered.</span></h1>
+                <p class="faq-hero-paragraph">
+                    From alarm systems and contracts to response times and team training — browse our most
+                    common questions or search for exactly what you need.
+                </p>
+                <div class="faq-hero-actions">
+                    <a href="#faqSection" class="btn btn-primary btn-large">
+                        Browse Questions <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="contact.html" class="btn btn-outline-light btn-large">Talk to Our Team</a>
+                </div>
+                <div class="faq-hero-stats">
+                    <div class="faq-hero-stat">
+                        <span class="faq-hero-stat-number">10+</span>
+                        <span class="faq-hero-stat-label">Expert Answers</span>
+                    </div>
+                    <div class="faq-hero-stat">
+                        <span class="faq-hero-stat-number">4–5 min</span>
+                        <span class="faq-hero-stat-label">Avg. Response</span>
+                    </div>
+                    <div class="faq-hero-stat">
+                        <span class="faq-hero-stat-number">12 mo</span>
+                        <span class="faq-hero-stat-label">Contract Term</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FAQ HIGHLIGHTS
+    ============================================================ -->
+    <section class="faq-highlights fade-up" aria-label="Quick answers">
+        <div class="container">
+            <div class="faq-highlights-grid">
+                <article class="faq-highlight-card">
+                    <div class="faq-highlight-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Rapid Response</h3>
+                    <p>Our teams aim for a 4–5 minute average arrival — well ahead of industry guidelines.</p>
+                </article>
+                <article class="faq-highlight-card">
+                    <div class="faq-highlight-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Flexible Contracts</h3>
+                    <p>Standard 12-month agreements — not the 36-month lock-ins common elsewhere.</p>
+                </article>
+                <article class="faq-highlight-card">
+                    <div class="faq-highlight-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Trained &amp; Certified</h3>
+                    <p>PSIRA-registered officers with advanced firearms, driving, and first-aid training.</p>
+                </article>
+                <article class="faq-highlight-card">
+                    <div class="faq-highlight-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our control centre monitors and dispatches around the clock, every day of the year.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FAQ SECTION
+    ============================================================ -->
+    <section class="faq-section fade-up" id="faqSection" aria-label="FAQ accordion">
+        <div class="container">
+            <div class="faq-section-header">
+                <span class="section-tag">Knowledge Base</span>
+                <h2 class="section-headline">Find What You're <span class="text-accent">Looking For.</span></h2>
+                <p class="section-subhead">Filter by topic or search our library of answers about alarms, CCTV, contracts, and more.</p>
+            </div>
+
+            <div class="faq-toolbar">
+                <div class="faq-search-wrap">
+                    <i class="fas fa-search faq-search-icon" aria-hidden="true"></i>
+                    <input type="search" id="faqSearch" class="faq-search-input" placeholder="Search questions..." aria-label="Search FAQ questions" />
+                    <button type="button" class="faq-search-clear" id="faqSearchClear" aria-label="Clear search" hidden>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="faq-toolbar-meta">
+                    <span class="faq-result-count" id="faqResultCount">Showing 10 questions</span>
+                    <button type="button" class="faq-expand-all" id="faqExpandAll">Expand all</button>
+                </div>
+            </div>
+
+            <div class="faq-categories" role="tablist" aria-label="Filter FAQ by category">
+                <button type="button" class="faq-category active" data-category="all" aria-pressed="true">All Topics</button>
+                <button type="button" class="faq-category" data-category="alarms" aria-pressed="false"><i class="fas fa-bell"></i> Alarm Systems</button>
+                <button type="button" class="faq-category" data-category="contracts" aria-pressed="false"><i class="fas fa-file-signature"></i> Contracts</button>
+                <button type="button" class="faq-category" data-category="response" aria-pressed="false"><i class="fas fa-car-side"></i> Response</button>
+                <button type="button" class="faq-category" data-category="fire" aria-pressed="false"><i class="fas fa-fire-extinguisher"></i> Fire &amp; Safety</button>
+                <button type="button" class="faq-category" data-category="cctv" aria-pressed="false"><i class="fas fa-video"></i> CCTV</button>
+                <button type="button" class="faq-category" data-category="team" aria-pressed="false"><i class="fas fa-user-shield"></i> Our Team</button>
+                <button type="button" class="faq-category" data-category="home" aria-pressed="false"><i class="fas fa-home"></i> Home Security</button>
+            </div>
+
+            <div class="faq-layout">
+                <div class="faq-main">
+                    <div class="faq-grid" id="faqGrid">
+                        <div class="faq-item" data-category="alarms">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-bell"></i></span>
+                                    <span class="faq-question-text">What alarm system is right for my needs?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Consider the following when choosing a system: what size system is required, whether it allows for future expansion, what type of protection you need (perimeter or interior), whether you're protecting computer equipment, how stable the environment is, whether protection matches the value of property being protected, how many people will use the system, and how many keypads are required.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="contracts">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-file-signature"></i></span>
+                                    <span class="faq-question-text">How long is my contract?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>City Bowl Armed Response's standard contract is only 12 months long — unlike other national companies who often demand a 36-month commitment.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="response">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-stopwatch"></i></span>
+                                    <span class="faq-question-text">Do you guarantee a response time?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>No company should guarantee a response time. The SAIDSA guideline is within 15 minutes, but at CBAR we consistently achieve an average of 4–5 minutes.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="fire">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-fire-extinguisher"></i></span>
+                                    <span class="faq-question-text">What factors should be considered for fire and smoke detection?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Smoke detectors can be incorporated into sophisticated alarm systems and monitored 24 hours a day through our existing infrastructure. Key factors include: the nature of the environment, whether a dedicated fire system is required, and what type of smoke detection is needed (rate of rise, ionization, or photo-electric).</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="cctv">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-video"></i></span>
+                                    <span class="faq-question-text">Why install CCTV?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>The major benefit of a closed circuit television system lies in its deterrent value. There are also advantages in respect of productivity and accountability.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="cctv">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-camera"></i></span>
+                                    <span class="faq-question-text">What factors should be considered when choosing a CCTV system?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>The range of CCTV equipment available today is extensive. Consider whether you need hidden cameras, colour or monochrome, how many cameras are required, whether information should be stored digitally or on tape, whether pan and tilt facilities are needed, and whether you'll use sequential switches or multiplexers.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="response">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-broadcast-tower"></i></span>
+                                    <span class="faq-question-text">What is the advantage of a Radiolink service?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Burglars may think they're home free when they cut your telephone lines — but with Radiolink, they're far from it. If your phone line is dead during a break-in, Radiolink automatically transmits an emergency radio signal to our Alarm Control Centre. This affordable service is available with all CBAR systems.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="alarms">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-paw"></i></span>
+                                    <span class="faq-question-text">Can I have an alarm system if I have pets?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Yes — thanks to a new range of pet-friendly sensors that offer a high degree of immunity from pet-induced false alarms. DSC pet-friendly dual passive technology can differentiate between a pet and an intruder.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="team">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-user-shield"></i></span>
+                                    <span class="faq-question-text">What qualifications do your armed response team have?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>CBAR has secured the services of a NAFTA Firearms instructor who trains personnel in armed and unarmed self-defence beyond PSIRA requirements. All reaction teams receive advanced driving training from HE/SHE Driving School, plus first-aid training from our in-house paramedic and safety officers.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-category="home">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-left">
+                                    <span class="faq-question-icon"><i class="fas fa-door-closed"></i></span>
+                                    <span class="faq-question-text">What is a "safe room"?</span>
+                                </span>
+                                <span class="faq-toggle" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>A safe room is your last line of defence in a dangerous situation like a burglary — a secure room where you can retreat and await help. It should contain: a first aid kit, a flashlight with fresh batteries, a cell phone and charger, a fire extinguisher, your firearm safe (if applicable), a means of self-defence while help is en route, and a panic button linked to your alarm company.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-empty" id="faqEmpty" hidden>
+                        <div class="faq-empty-icon"><i class="fas fa-search"></i></div>
+                        <h3>No matching questions</h3>
+                        <p>Try a different search term or browse all topics. Our team is happy to help with anything not listed here.</p>
+                        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                    </div>
+                </div>
+
+                <aside class="faq-sidebar" aria-label="Need help?">
+                    <div class="faq-sidebar-card faq-sidebar-card--primary">
+                        <div class="faq-sidebar-icon"><i class="fas fa-headset"></i></div>
+                        <h3>Need Personal Help?</h3>
+                        <p>Can't find your answer? Our team is available 24/7 to assist with quotes, technical questions, and emergencies.</p>
+                        <a href="tel:0860151515" class="btn btn-emergency btn-block">
+                            <i class="fas fa-phone-alt"></i> Call 0860 151 515
+                        </a>
+                        <a href="contact.html" class="btn btn-outline btn-block">Send a Message</a>
+                    </div>
+                    <div class="faq-sidebar-card">
+                        <h4>Popular Topics</h4>
+                        <ul class="faq-sidebar-links">
+                            <li><a href="#" data-sidebar-category="contracts"><i class="fas fa-chevron-right"></i> Contract length</a></li>
+                            <li><a href="#" data-sidebar-category="response"><i class="fas fa-chevron-right"></i> Response times</a></li>
+                            <li><a href="#" data-sidebar-category="alarms"><i class="fas fa-chevron-right"></i> Alarm systems</a></li>
+                            <li><a href="#" data-sidebar-category="cctv"><i class="fas fa-chevron-right"></i> CCTV options</a></li>
+                        </ul>
+                    </div>
+                    <div class="faq-sidebar-card faq-sidebar-trust">
+                        <div class="faq-trust-badge"><i class="fas fa-certificate"></i></div>
+                        <p><strong>SAIDSA Corporate Member</strong> — trusted security standards since 1996.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FAQ CTA
+    ============================================================ -->
+    <section class="faq-cta" id="faqCta" aria-label="Still have questions?">
+        <div class="faq-cta-bg"></div>
+        <div class="faq-cta-overlay"></div>
+        <div class="container">
+            <div class="faq-cta-content">
+                <span class="section-tag section-tag--light">We're Here to Help</span>
+                <h2 class="faq-cta-headline">Still Have <span class="text-accent">Questions?</span></h2>
+                <p class="faq-cta-paragraph">
+                    Whether you need a quote, technical advice, or emergency assistance — our team is ready to help you secure what matters most.
+                </p>
+                <div class="faq-cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-large">
+                        Get a Free Quote <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="tel:0860151515" class="btn btn-outline-light btn-large">
+                        <i class="fas fa-phone-alt"></i> Call 0860 151 515
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="cblogo.png" alt="City Bowl Armed Response" class="footer-logo-image" />
+                    </div>
+                    <p class="footer-about">
+                        Premium armed response and security solutions for Cape Town's City Bowl,
+                        Gardens, Woodstock and surrounding communities since 1996.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="insights.html">Insights</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html#contact-form">Armed Response</a></li>
+                        <li><a href="contact.html#contact-form">Fire &amp; Medical</a></li>
+                        <li><a href="contact.html#contact-form">24/7 Call Centre</a></li>
+                        <li><a href="contact.html#contact-form">Technical Support</a></li>
+                        <li><a href="contact.html#contact-form">Neighbourhood Watch</a></li>
+                        <li><a href="contact.html#contact-form">Value Added Services</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <i class="fas fa-user"></i>
+                            <span>Cyril Jilander</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>162 Upper Buitenkant Street<br />Gardens<br />South Africa</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span><a href="tel:0860151515">0860 151 515</a><br /><a href="tel:+27214621850">021 462 1850</a></span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:cyril@citybowlsecurity.co.za">cyril@citybowlsecurity.co.za</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <a href="http://www.citybowlsecurity.co.za">www.citybowlsecurity.co.za</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 City Bowl Armed Response. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <a href="https://api.whatsapp.com/send?phone=27860151515&text=Hello%20City%20Bowl%20Armed%20Response%2C%20I%20would%20like%20to%20talk%20about%20security%20for%20my%20property." class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="label">Let's talk</span>
+    </a>
+
+    <script src="faq.js"></script>
+</body>
+</html>
